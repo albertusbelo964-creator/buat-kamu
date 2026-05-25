@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Pesan Buat Kamu! ✨</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffeef2; /* Warna latar belakang pink soft */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .gif-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #d63384;
+            font-weight: 700;
+            font-size: 1.4rem;
+            line-height: 1.4;
+        }
+        p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+        .btn-custom-yes {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+        .btn-custom-yes:hover {
+            background-color: #ff2a65;
+            color: white;
+            transform: scale(1.1);
+        }
+        .btn-custom-no {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            position: absolute; /* Penting agar tombol bisa berpindah tempat bebas */
+            transition: all 0.1s ease;
+        }
+        .btn-final {
+            padding: 10px 35px;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+        .action-space {
+            height: 60px;
+            position: relative;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container" id="mainCard">
+    <div id="questionContent">
+        <div class="gif-container">
+            <img id="displayGif" src="https://media.tenor.com/images/84047c94a9d70107e3223030f2f3f8ee/tenor.gif" alt="Cute GIF">
+        </div>
+        <h2 id="mainHeading">Maaf ya udah buat kamu gelisah sama aku... 🙏🥺</h2>
+        <p id="subHeading">Jadi kali ini aku serius ingin sama kamu. Maafin aku gak? Mau kan jalan-jalan bareng aku weekend ini? 😊</p>
+        
+        <div class="action-space d-flex justify-content-center align-items-center gap-3" id="btnContainer">
+            <button class="btn btn-custom-yes" id="btnYes">Mau!</button>
+            <button class="btn btn-custom-no" id="btnNo">Gak</button>
+        </div>
+
+        <div class="action-space d-none justify-content-center align-items-center gap-3" id="finalBtnContainer">
+            <button class="btn btn-success btn-final" id="btnFinalYes">Yes</button>
+            <button class="btn btn-danger btn-final" id="btnFinalNo">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const btnContainer = document.getElementById('btnContainer');
+    const finalBtnContainer = document.getElementById('finalBtnContainer');
+    const btnFinalYes = document.getElementById('btnFinalYes');
+    const btnFinalNo = document.getElementById('btnFinalNo');
+    const mainHeading = document.getElementById('mainHeading');
+    const subHeading = document.getElementById('subHeading');
+    const displayGif = document.getElementById('displayGif');
+    const mainCard = document.getElementById('mainCard');
+
+    // Fungsi untuk membuat tombol "Gak" pindah acak saat didekati
+    function moveButton() {
+        const containerWidth = mainCard.clientWidth - btnNo.clientWidth - 40;
+        const containerHeight = mainCard.clientHeight - btnNo.clientHeight - 150;
+
+        const randomX = Math.floor(Math.random() * containerWidth) - (containerWidth / 2);
+        const randomY = Math.floor(Math.random() * containerHeight) - (containerHeight / 2) + 50;
+
+        btnNo.style.left = `${randomX}px`;
+        btnNo.style.top = `${randomY}px`;
+    }
+
+    // Event ketika kursor menyentuh tombol (untuk Laptop/PC)
+    btnNo.addEventListener('mouseenter', moveButton);
+    
+    // Event ketika layar disentuh (untuk HP/Mobile)
+    btnNo.addEventListener('touchstart', function(e) {
+        e.preventDefault(); 
+        moveButton();
+    });
+
+    // 1. Ketika tombol "Mau!" diklik (Masuk ke pertanyaan Yes/No)
+    btnYes.addEventListener('click', function() {
+        // Ganti GIF jadi ekspresi bahagia/berbunga-bunga
+        displayGif.src = "https://media.tenor.com/images/4256f108269e96e9527ec31ee5ff47eb/tenor.gif";
+        
+        // Ganti teks ke konfirmasi final
+        mainHeading.innerHTML = "Serius nih? 🥰";
+        subHeading.innerHTML = "Beneran dimaafin dan mau jalan bareng kan? Kunci jawabannya di bawah ya!";
+        
+        // Sembunyikan tombol pertama, munculkan pilihan Yes or No
+        btnContainer.classList.remove('d-flex');
+        btnContainer.classList.add('d-none');
+        
+        finalBtnContainer.classList.remove('d-none');
+        finalBtnContainer.classList.add('d-flex');
+    });
+
+    // 2. Ketika memilih "Yes" pada tahap final
+    btnFinalYes.addEventListener('click', function() {
+        displayGif.src = "https://media.tenor.com/images/d64bf25fb184e933f3810c9535f29d28/tenor.gif"; // GIF peluk / selebrasi
+        mainHeading.innerHTML = "Yeeay, Makasih ya! ❤️ 🎉";
+        subHeading.innerHTML = "Asiiik, gak sabar buat weekend ini! Nanti aku chat buat info detailnya yaa! See you! ✨";
+        finalBtnContainer.classList.replace('d-flex', 'd-none');
+    });
+
+    // 3. Ketika memilih "No" pada tahap final (Dibuat bercandaan/tetap dipaksa yes)
+    btnFinalNo.addEventListener('click', function() {
+        alert("Eits, gak boleh berubah pikiran dong! Harus pilih 'Yes' 😜");
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
